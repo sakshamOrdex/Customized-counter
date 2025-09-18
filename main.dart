@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 void main() {
   runApp(MyApp());
@@ -9,7 +10,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MyHome());
+    return const MaterialApp(debugShowCheckedModeBanner: false, home: MyHome());
   }
 }
 
@@ -46,39 +47,43 @@ class _MyHome extends State<MyHome> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Text("You Pressed this much time", style: TextStyle(fontSize: 20)),
-            Text(_counter.toString(), style: TextStyle(fontSize: 30)),
+            Text("Count: ${_counter.toString()}",
+                style:
+                    const TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
             InkWell(
               onTap: increment,
               child: Container(
+                padding: const EdgeInsets.all(10),
                 width: 100,
                 decoration: BoxDecoration(
                   color: Colors.blueGrey,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(Icons.add, size: 40),
+                child: Icon(FontAwesomeIcons.plus, size: 30),
               ),
             ),
             InkWell(
               onTap: decrement,
               child: Container(
+                padding: const EdgeInsets.all(10),
                 width: 100,
                 decoration: BoxDecoration(
                   color: Colors.blueGrey,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(Icons.minimize_outlined, size: 40),
+                child: Icon(FontAwesomeIcons.minus, size: 30),
               ),
             ),
             InkWell(
               onTap: reset,
               child: Container(
+                padding: const EdgeInsets.all(10),
                 width: 100,
                 decoration: BoxDecoration(
                   color: Colors.blueGrey,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(Icons.exposure_zero, size: 40),
+                child: Icon(FontAwesomeIcons.zero, size: 30),
               ),
             ),
           ],
